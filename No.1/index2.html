@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>宣传展示页面</title>
+    <style>
+        body {
+            font-family: "SimSun", serif; /* 宋体，比较正式 */
+            text-align: center;           /* 所有内容居中 */
+            padding: 50px;
+        }
+        .content-box {
+            background-color: white;      /* 白色内容区 */
+            padding: 40px;
+            display: inline-block;        /* 让盒子适应内容宽度 */
+            max-width: 800px;             /* 限制最大宽度 */
+        }
+        h2 {
+            color: #f7790c;               /* 标题颜色 */
+            margin-bottom: 20px;
+        }
+        .middle-img {
+            max-width: 100%;              /* 防止图片太大溢出 */
+            height: auto;                 /* 高度自动 */
+            margin: 20px 0;               /* 上下留点空隙 */
+            border: 1px solid #eee;       /* 可选：给图片加个细边框 */
+        }
+        p {
+            text-align: left;             /* 正文左对齐（或者两端对齐） */
+            line-height: 1.6;             /* 行高，易读 */
+            color: #555;
+            margin-top: 30px;
+            font-size: 16px;
+        }
+        .source {
+            margin-top: 20px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="content-box">
+        <h2><big>社会主义核心价值观基本内容</big></h2>
+        <img src="1.jpg" alt="核心价值观图片" class="middle-img">
+        <p>
+            党的十八大报告提出，要大力加强社会主义核心价值体系建设，“倡导富强、民主、文明、和谐，倡导自由、平等、公正、法治，倡导爱国、敬业、诚信、友善，积极培育和践行社会主义核心价值观”。
+        </p>
+        <div class="source">
+            <a href="#">来源：人民网—人民日报</a>
+        </div>
+    </div>
+</body>
+</html>

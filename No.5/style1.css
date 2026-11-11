@@ -1,0 +1,12 @@
+/* 外部样式表 style1.css */
+h1 {
+    font-size: 32px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+ul {
+    margin-top: 10px;
+}

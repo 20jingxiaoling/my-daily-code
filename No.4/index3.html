@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>应聘页面</title>
+</head>
+<body>
+    <form action="#" method="post">
+        <label><b>希望工作地点:</b>
+            <select name="city">
+                <option value="北京">北京</option>
+                <option value="上海">上海</option>
+                <option value="广州">广州</option>
+                <option value="西安">西安</option>
+                <option value="杭州">杭州</option>
+                <option value="南京">南京</option>
+                <option value="重庆">重庆</option>
+                <option value="天津">天津</option>
+            </select>
+        </label>
+        <label><b>月薪要求:</b>
+            <input type="text" name="salary">
+        </label>
+        <label>
+            <input type="checkbox" name="housing" value="过渡住房">要求提供过渡住房
+        </label>
+        <br>
+        <label for="industry"><b>请选择应聘行业:</b></label>
+        <br>
+        <select id="industry" name="industry" size="8" style="width: 265px;">
+            <option value="计算机软件" selected>计算机软件</option>
+            <option value="计算机硬件">计算机硬件</option>
+            <option value="计算机服务">计算机服务</option>
+            <option value="通信/电信/网络设备">通信/电信/网络设备</option>
+            <option value="互联网/电子商务">互联网/电子商务</option>
+            <option value="网络游戏">网络游戏</option>
+            <option value="电子技术/半导体/集成电路">电子技术/半导体/集成电路</option>
+            <option value="仪器仪表/工业自动化">仪器仪表/工业自动化</option>
+            <option value="金融/银行/保险">金融/银行/保险</option>
+            <option value="教育/培训">教育/培训</option>
+        </select>
+        <input type="submit" value="提交">
+        <input type="reset" value="重置">
+    </form>
+</body>
+</html>
