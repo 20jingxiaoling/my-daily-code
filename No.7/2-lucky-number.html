@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>模拟幸运数字游戏</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px;
+      color: #202020;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      font-size: 28px;
+    }
+
+    .game-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    input {
+      width: 210px;
+      box-sizing: border-box;
+      padding: 4px 8px;
+      border: 1px solid #c7c7c7;
+      font: inherit;
+    }
+
+    button {
+      margin-top: 10px;
+      padding: 6px 16px;
+      color: #202020;
+      background: #f3f3f3;
+      border: 1px solid #999;
+      border-radius: 3px;
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #e8e8e8;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div class="game-row">
+      <label for="guessNumber">你猜一个数字（1-100）：</label>
+      <input id="guessNumber" type="number" min="1" max="100" autocomplete="off">
+    </div>
+    <button type="button" onclick="compare()">下注</button>
+  </main>
+
+  <script>
+    const hiddenRandom = Math.floor(Math.random() * 100) + 1;
+
+    function compare() {
+      const input = document.getElementById("guessNumber");
+      const value = input.value.trim();
+      const guess = Number(value);
+
+      if (value === "" || !Number.isInteger(guess) || guess < 1 || guess > 100) {
+        alert("请输入1-100范围内的整数！");
+        input.focus();
+        input.select();
+        return;
+      }
+
+      if (guess > hiddenRandom) {
+        alert(`中奖号码：${hiddenRandom}\n您的号码：${guess}\n很遗憾，您的号码太大了`);
+      } else if (guess < hiddenRandom) {
+        alert(`中奖号码：${hiddenRandom}\n您的号码：${guess}\n很遗憾，您的号码太小了`);
+      } else {
+        alert(`中奖号码：${hiddenRandom}\n您的号码：${guess}\n恭喜您，猜中了！`);
+      }
+
+      input.select();
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>计算1-n的倒数和</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 32px 36px;
+      color: #202020;
+      font-family: "Microsoft YaHei", "SimSun", sans-serif;
+      font-size: 24px;
+      line-height: 1.8;
+    }
+
+    p {
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <main id="result" aria-live="polite"></main>
+
+  <script>
+    function getValidNumber() {
+      while (true) {
+        const input = prompt("请输入任意数n");
+
+        if (input === null) {
+          return null;
+        }
+
+        const value = input.trim();
+        const n = Number(value);
+
+        if (value !== "" && Number.isInteger(n) && n > 0) {
+          return n;
+        }
+
+        alert("请输入大于0的整数！");
+      }
+    }
+
+    function calculateReciprocalSum(n) {
+      let sum = 0;
+      for (let i = 1; i <= n; i++) {
+        sum += 1 / i;
+      }
+      return sum;
+    }
+
+    const n = getValidNumber();
+    const result = document.getElementById("result");
+
+    if (n === null) {
+      result.innerHTML = "<p>您取消了输入，页面未进行计算。</p>";
+    } else {
+      const sum = calculateReciprocalSum(n);
+      result.innerHTML = `
+        <p>您输入的n为：${n}</p>
+        <p>1+1/2+...+1/n的和为：${sum.toFixed(2)}</p>
+      `;
+    }
+  </script>
+</body>
+</html>

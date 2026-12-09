@@ -1,0 +1,115 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  padding: 96px 14px 40px;
+  background: #fff;
+  color: #111;
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+}
+
+.layer-stage {
+  position: relative;
+  width: 720px;
+  max-width: calc(100vw - 28px);
+  height: 500px;
+}
+
+.layer {
+  position: absolute;
+  overflow: hidden;
+  padding: 18px 24px 14px 27px;
+  background: #f8f8f8;
+  border: 3px solid #aaa;
+  box-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+}
+
+.layer h2 {
+  margin: 0 0 13px;
+  font-size: 21px;
+  line-height: 1.15;
+}
+
+.layer ul {
+  margin: 0;
+  padding-left: 25px;
+}
+
+.layer li {
+  margin: 2px 0;
+  font-size: 14px;
+  line-height: 19px;
+}
+
+.layer a {
+  color: #0000ee;
+  text-decoration: underline;
+}
+
+.layer a:visited {
+  color: #551a8b;
+}
+
+.layer a:hover {
+  color: #d21f3c;
+}
+
+/* 后设置的图层覆盖前面的图层，体现 z-index 层叠关系。 */
+.layer-properties {
+  z-index: 1;
+  top: 0;
+  left: 0;
+  width: 366px;
+  height: 175px;
+}
+
+/* 中间图层背景改为白色，其余两个图层仍为灰色。 */
+.layer-content {
+  z-index: 2;
+  background: #fff;
+  top: 115px;
+  left: 102px;
+  width: 367px;
+  height: 164px;
+}
+
+.layer-positioning {
+  z-index: 3;
+  top: 230px;
+  left: 214px;
+  width: 366px;
+  height: 140px;
+}
+
+@media (max-width: 620px) {
+  body {
+    padding: 24px 14px;
+  }
+
+  .layer-stage {
+    height: auto;
+    min-height: 500px;
+  }
+
+  .layer {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: 100%;
+    height: auto;
+    min-height: 140px;
+    margin-bottom: -28px;
+  }
+
+  .layer:last-child {
+    margin-bottom: 0;
+  }
+}

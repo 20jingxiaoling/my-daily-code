@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>找出符合条件的数</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 24px 32px;
+      color: #202020;
+      font-family: "SimSun", "Microsoft YaHei", serif;
+      font-size: 26px;
+      line-height: 1.55;
+    }
+
+    h3 {
+      margin: 8px 0 28px;
+      font-size: 30px;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    #numbers {
+      margin: 0;
+      font: inherit;
+      white-space: pre-wrap;
+    }
+  </style>
+</head>
+<body>
+  <h3>找出1000-9999之间能够17和13同时整除的整数的个数及累加和</h3>
+  <main id="result" aria-live="polite"></main>
+
+  <script>
+    const matchedNumbers = [];
+    let sum = 0;
+
+    for (let number = 1000; number <= 9999; number++) {
+      if (number % 17 === 0 && number % 13 === 0) {
+        matchedNumbers.push(number);
+        sum += number;
+      }
+    }
+
+    const numberLines = [];
+    for (let i = 0; i < matchedNumbers.length; i += 10) {
+      numberLines.push(matchedNumbers.slice(i, i + 10).join(" "));
+    }
+
+    document.getElementById("result").innerHTML = `
+      <p>区间中符合条件的数有（输出格式：10个1行）：</p>
+      <pre id="numbers">${numberLines.join("\n")}</pre>
+      <p>区间中符合条件的数共有${matchedNumbers.length}个</p>
+      <p>区间中符合条件的数的累加和为${sum}</p>
+    `;
+  </script>
+</body>
+</html>
